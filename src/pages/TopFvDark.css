@@ -404,3 +404,15 @@
 .top-b2-page--v5 .top-b2-voices .top-b2-section-heading h2 {
   font-size: clamp(23px, 6.7vw, 29px);
 }
+
+/* 第6回 b5b：「受けた方の声」に代わるプロフィール画像。
+   画像の余白・背景（#fffcf7）をそのまま活かすため左右の余白なしで全幅表示し、縦横比は画像のまま */
+.top-b2-page--v5 .top-b2-profile {
+  padding: 0 0 18px;
+}
+
+.top-b2-page--v5 .top-b2-profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -10,6 +10,9 @@ import TopFvDark from './TopFvDark'
 const TOP_IMAGE =
   '/images/top/TOP人物_B2_v1_2026-07-04.png'
 
+// 第6回 b5b：「受けた方の声」に代わるプロフィール画像（提供画像をそのまま使用）
+const PROFILE_IMAGE = '/images/top/kamikawa-profile-vertical-v2.png'
+
 const TOP_SUPPORT_IMAGES = {
   intro: '/images/result/Result診断説明人物_v1_2026-07-04.png',
   future: '/images/result/Result未来人物_v1_2026-07-04.png',
@@ -120,6 +123,9 @@ export default function TopPageB2({
 
   // 第5回TOP（黒系FV使用時）のみの表記。従来のB2は変更しない
   const isV5 = Boolean(fvVariant)
+
+  // 第6回（2026/12/14 MTG決定）：b5b のみ「受けた方の声」をプロフィール画像に差し替え
+  const showProfile = fvVariant === 'b'
 
   const handleScroll = () => {
     document
@@ -434,6 +440,21 @@ export default function TopPageB2({
           </span>
         </section>
 
+        {showProfile ? (
+        <section className="top-b2-section top-b2-profile">
+          <img
+            src={PROFILE_IMAGE}
+            width="1080"
+            height="1500"
+            alt="この診断を作った人 上川 敏寿 個人サロン専門 ホットペッパー集客コンサルタント。掲載しているのに予約につながらない原因を、やさしく整理して見える化します。今の見せ方の改善点が分かる。強みの伝え方を整理できる。予約につながる導線を確認できる。"
+            loading="lazy"
+          />
+
+          <span className="top-b2-section-arrow" aria-hidden="true">
+            ﹀
+          </span>
+        </section>
+        ) : (
         <section className="top-b2-section top-b2-voices">
           <header className="top-b2-section-heading">
             <p>受けた方の声</p>
@@ -478,6 +499,7 @@ export default function TopPageB2({
             ﹀
           </span>
         </section>
+        )}
 
         <section className="top-b2-final-cta">
           <p>
