@@ -416,3 +416,8 @@
   width: 100%;
   height: auto;
 }
+
+/* 第6回 b5b TOP 表示中のみ：上端のオーバースクロール時に見える外側の色をFV上端と同じ黒にする */
+html:has(.top-fv-dark--b) {
+  background-color: #20242d;
+}
